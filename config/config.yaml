@@ -1,0 +1,51 @@
+﻿data_ingestion:
+  dataset_handle: "blastchar/telco-customer-churn"
+  raw_data_dir: "data/raw"
+  raw_file_name: "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+
+preprocessing:
+  processed_data_dir: "data/processed"
+  train_file: "train.csv"
+  test_file: "test.csv"
+  target_column: "Churn"
+  id_column: "customerID"
+  test_size: 0.2
+  random_state: 42
+  numeric_features:
+    - "tenure"
+    - "MonthlyCharges"
+    - "TotalCharges"
+    - "AvgMonthlySpend"
+    - "ServiceCount"
+    - "ChargeRatio"
+  categorical_features:
+    - "gender"
+    - "SeniorCitizen"
+    - "Partner"
+    - "Dependents"
+    - "PhoneService"
+    - "MultipleLines"
+    - "InternetService"
+    - "OnlineSecurity"
+    - "OnlineBackup"
+    - "DeviceProtection"
+    - "TechSupport"
+    - "StreamingTV"
+    - "StreamingMovies"
+    - "Contract"
+    - "PaperlessBilling"
+    - "PaymentMethod"
+
+model_training:
+  model_dir: "models"
+  pipeline_name: "churn_pipeline.joblib"
+  explainer_name: "shap_explainer.joblib"
+  feature_names_file: "feature_names.json"
+  xgb_params:
+    n_estimators: 250
+    learning_rate: 0.05
+    max_depth: 5
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    eval_metric: "aucpr"

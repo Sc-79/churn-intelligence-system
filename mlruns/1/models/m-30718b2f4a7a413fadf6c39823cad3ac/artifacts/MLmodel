@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/user/Desktop/AI-Agent Design/churn-intelligence-system/mlruns/1/models/m-30718b2f4a7a413fadf6c39823cad3ac/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.14.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.10.0
+    skops_trusted_types: null
+mlflow_version: 3.18.1
+model_id: m-30718b2f4a7a413fadf6c39823cad3ac
+model_size_bytes: 598991
+model_uuid: m-30718b2f4a7a413fadf6c39823cad3ac
+prompts: null
+run_id: 22b231d228994dfdb90eb52211143c82
+utc_time_created: '2026-12-12 07:17:16.203976'
